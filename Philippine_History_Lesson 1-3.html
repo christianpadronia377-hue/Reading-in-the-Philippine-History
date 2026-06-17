@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PH History Reviewer – Chapter 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #1a1208;
+    --surface: #26190a;
+    --border: #3d2c10;
+    --gold: #e8a82e;
+    --gold-light: #f5cc6e;
+    --cream: #f5ead4;
+    --muted: #a08c6a;
+    --accent-teal: #2e8b7a;
+    --accent-red: #c0392b;
+    --text: #ede3d0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 20px 16px 60px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .hero {
+    border-left: 4px solid var(--gold);
+    padding: 20px 16px 20px 20px;
+    margin-bottom: 32px;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+  }
+  .hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon {
+    font-size: 15px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .card .term {
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .card .def {
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  /* TWO COLUMN COMPARE */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .compare-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .compare-box.left { border-top: 3px solid var(--gold); }
+  .compare-box.right { border-top: 3px solid var(--accent-teal); }
+  .compare-box .chead {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .compare-box.left .chead { color: var(--gold); }
+  .compare-box.right .chead { color: #4ecdc4; }
+  .compare-box ul {
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .compare-box ul li::before {
+    content: "→ ";
+    color: var(--gold);
+    font-size: 11px;
+  }
+  .compare-box.right ul li::before {
+    color: #4ecdc4;
+  }
+  .compare-box ul li { margin-bottom: 4px; }
+
+  /* OBJECTIVES LIST */
+  .obj-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .obj-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .obj-list li .num {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* CRITICISM STEPS */
+  .step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .step .badge {
+    background: var(--accent-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .step .scontent .stitle {
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .step .scontent .sdesc {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: #1e2e1e;
+    border: 1px solid #2e5c2e;
+    border-left: 4px solid #4caf50;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: #c8e6c9;
+  }
+  .highlight strong { color: #a5d6a7; }
+
+  /* IMPORTANT NOTE */
+  .note {
+    background: #2e1e10;
+    border: 1px solid #5c3a1e;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* QUICK QUIZ */
+  .quiz-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .quiz-item .q {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .quiz-item details summary {
+    color: var(--gold);
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 500;
+  }
+  .quiz-item details summary::marker { content: ""; }
+  .quiz-item details summary::before { content: "▶ "; font-size: 11px; }
+  .quiz-item details[open] summary::before { content: "▼ "; }
+  .quiz-item details .ans {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #222;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #b0c4b1;
+  }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    background: var(--border);
+    color: var(--gold);
+    border-radius: 4px;
+    padding: 1px 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Readings in Philippine History · Chapter 1</div>
+  <h1>Understanding History, Sources & Historiography</h1>
+  <p>Exam Reviewer · Prof. Lei</p>
+</div>
+
+<!-- OBJECTIVES -->
+<div class="section">
+  <div class="section-title"><span class="icon">🎯</span> Lesson Objectives</div>
+  <ul class="obj-list">
+    <li><span class="num">01</span> Distinguish the nature of history and Philippine historiography</li>
+    <li><span class="num">02</span> Discuss the sources of history and historical criticism</li>
+    <li><span class="num">03</span> Value the essence of the Filipino point of view in the annals of Philippine history and development</li>
+    <li><span class="num">04</span> Translate a primary source in Filipino and interpret its content</li>
+  </ul>
+</div>
+
+<hr/>
+
+<!-- INTRODUCTION TO HISTORY -->
+<div class="section">
+  <div class="section-title"><span class="icon">📖</span> Introduction to History</div>
+
+  <div class="card">
+    <div class="term">What is History?</div>
+    <div class="def">History is the systematic study of the past — particularly human events, civilizations, and developments — based on evidence. It aims to understand how and why things happened and what their consequences were.</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Historiography</div>
+    <div class="def">The study of how history is written — examining the methods, principles, and assumptions historians use. Philippine historiography looks at how Philippine history has been recorded and interpreted over time.</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Filipino Point of View</div>
+    <div class="def">History should be studied and interpreted from the perspective of the Filipino people themselves, not only through foreign or colonial viewpoints. This is essential in understanding true Philippine history and development.</div>
+  </div>
+
+  <div class="note">
+    <strong>Key idea:</strong> History is not just memorizing dates and events — it involves critically evaluating evidence and understanding context.
+  </div>
+</div>
+
+<hr/>
+
+<!-- HISTORICAL SOURCES -->
+<div class="section">
+  <div class="section-title"><span class="icon">📚</span> Historical Sources</div>
+
+  <div class="compare">
+    <div class="compare-box left">
+      <div class="chead">Primary Source</div>
+      <ul>
+        <li>Written or recalled by an eyewitness</li>
+        <li>Created with direct participation in the event</li>
+        <li>Original, firsthand accounts</li>
+        <li>E.g., diaries, letters, official documents, photographs</li>
+      </ul>
+    </div>
+    <div class="compare-box right">
+      <div class="chead">Secondary Source</div>
+      <ul>
+        <li>Made by individuals who analyzed the primary source</li>
+        <li>Interprets or summarizes primary sources</li>
+        <li>One step removed from the event</li>
+        <li>E.g., textbooks, biographies, documentaries</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Remember:</strong> Primary sources are raw evidence; secondary sources are interpretations of that evidence.
+  </div>
+</div>
+
+<hr/>
+
+<!-- REPOSITORIES -->
+<div class="section">
+  <div class="section-title"><span class="icon">🏛️</span> Repositories</div>
+
+  <div class="card">
+    <div class="term">What is a Repository?</div>
+    <div class="def">A place where historical records, documents, and other sources are stored and preserved for research and public use.</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Example: Pambansang Aklatan ng Pilipinas (National Library of the Philippines)</div>
+    <div class="def">One of the major repositories in the Philippines that holds collections of books, manuscripts, maps, and other materials related to Philippine history.</div>
+  </div>
+
+  <div class="note">
+    Other repositories include: National Archives of the Philippines, Ayala Museum, Lopez Memorial Museum, Rizal Library (Ateneo), and the Lopez Museum.
+  </div>
+</div>
+
+<hr/>
+
+<!-- TERMINOLOGIES -->
+<div class="section">
+  <div class="section-title"><span class="icon">📝</span> Key Terminologies</div>
+
+  <div class="card">
+    <div class="term">Historical Revisionism</div>
+    <div class="def">Seeks the truth and light of historical records and aims to have new facts and interpretations of events of the past. It is the re-examination and reinterpretation of historical accounts using new evidence or perspectives.</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Annals</div>
+    <div class="def">Historical records arranged in yearly sequence; a type of primary source documenting events year by year.</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Chronicle</div>
+    <div class="def">A detailed, factual written account of events arranged in order of time. Similar to annals but more narrative in nature.</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Artifacts</div>
+    <div class="def">Physical objects made or used by humans that serve as historical evidence (e.g., tools, pottery, clothing).</div>
+  </div>
+
+  <div class="card">
+    <div class="term">Document</div>
+    <div class="def">Any written, printed, or electronic matter that provides evidence or information — a core type of historical source.</div>
+  </div>
+</div>
+
+<hr/>
+
+<!-- HISTORICAL CRITICISM -->
+<div class="section">
+  <div class="section-title"><span class="icon">🔍</span> Historical Criticism</div>
+
+  <div class="card">
+    <div class="term">What is Historical Criticism?</div>
+    <div class="def">Deals with the problem of credibility of a historical source. It is the process historians use to evaluate and verify the authenticity and accuracy of historical sources.</div>
+  </div>
+
+  <div class="step">
+    <span class="badge">A</span>
+    <div class="scontent">
+      <div class="stitle">Character, Ability & Willingness to Tell the Truth</div>
+      <div class="sdesc">Evaluating whether the author of a source had the moral character, the ability (knowledge/skills), and the willingness to report truthfully about the event.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="badge">B</span>
+    <div class="scontent">
+      <div class="stitle">Corroboration of Historical Facts</div>
+      <div class="sdesc">Historical facts gain credibility when they rest upon the testimony of two or more reliable sources. A single source is insufficient — multiple independent sources must agree.</div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Summary:</strong> Historical criticism = checking if the source is trustworthy (A) and if the facts are confirmed by multiple sources (B).
+  </div>
+</div>
+
+<hr/>
+
+<!-- QUICK QUIZ -->
+<div class="section">
+  <div class="section-title"><span class="icon">❓</span> Quick Quiz (Tap to reveal answers)</div>
+
+  <div class="quiz-item">
+    <div class="q">1. What is the difference between a primary and secondary source?</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">A primary source is a firsthand account by an eyewitness or direct participant. A secondary source is made by someone who analyzed or interpreted the primary source.</div>
+    </details>
+  </div>
+
+  <div class="quiz-item">
+    <div class="q">2. What does Historical Revisionism aim to do?</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">It seeks the truth by re-examining historical records to introduce new facts and interpretations of past events.</div>
+    </details>
+  </div>
+
+  <div class="quiz-item">
+    <div class="q">3. What is the purpose of Historical Criticism?</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">To deal with the problem of credibility of historical sources — determining whether a source is authentic and accurate.</div>
+    </details>
+  </div>
+
+  <div class="quiz-item">
+    <div class="q">4. Name two criteria used in Historical Criticism (A and B).</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">A: Determines the character, ability, and willingness of the author to tell the truth. B: Corroboration — facts must rest upon the testimony of two or more reliable sources.</div>
+    </details>
+  </div>
+
+  <div class="quiz-item">
+    <div class="q">5. What is a Repository? Give one example in the Philippines.</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">A repository is a place where historical records and documents are stored. Example: Pambansang Aklatan ng Pilipinas (National Library of the Philippines).</div>
+    </details>
+  </div>
+
+  <div class="quiz-item">
+    <div class="q">6. What is Historiography?</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">The study of how history is written — examining the methods, principles, and assumptions used by historians.</div>
+    </details>
+  </div>
+
+  <div class="quiz-item">
+    <div class="q">7. Why is the Filipino point of view important in studying Philippine history?</div>
+    <details>
+      <summary>Show Answer</summary>
+      <div class="ans">Because it allows us to understand and value Philippine history from the perspective of Filipinos themselves, rather than relying solely on foreign or colonial interpretations.</div>
+    </details>
+  </div>
+</div>
+
+<hr/>
+
+<!-- SUMMARY CHEAT SHEET -->
+<div class="section">
+  <div class="section-title"><span class="icon">⚡</span> Cheat Sheet Summary</div>
+  <div class="card">
+    <div class="def" style="font-size:13px; line-height:1.9;">
+      <strong style="color:var(--gold)">History</strong> — systematic study of the past<br/>
+      <strong style="color:var(--gold)">Historiography</strong> — study of how history is written<br/>
+      <strong style="color:var(--gold)">Primary Source</strong> — firsthand/eyewitness account<br/>
+      <strong style="color:var(--gold)">Secondary Source</strong> — interpretation of primary sources<br/>
+      <strong style="color:var(--gold)">Repository</strong> — place where historical records are stored<br/>
+      <strong style="color:var(--gold)">Historical Revisionism</strong> — re-examining history for new facts<br/>
+      <strong style="color:var(--gold)">Historical Criticism</strong> — evaluating credibility of sources<br/>
+      &nbsp;&nbsp;→ <strong>A:</strong> Author's character, ability, willingness to be truthful<br/>
+      &nbsp;&nbsp;→ <strong>B:</strong> Corroboration by 2+ reliable sources
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
